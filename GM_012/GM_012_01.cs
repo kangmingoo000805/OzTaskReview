@@ -19,7 +19,7 @@ namespace OzReview.GM_012
         public AgeRating Age;
         public int Price;
         public double Score;
-        public string Notes;
+        public (string First, string Second, string Third) Notes;
     }
 
     internal struct GM_012_01
@@ -34,7 +34,7 @@ namespace OzReview.GM_012
                 Age = AgeRating.Teen,
                 Price = 29880,
                 Score = 8.5,
-                Notes = "스팀에서 12월18일까지 40%세일 진행중"
+                Notes = ("스팀에서 12월18일까지 40%세일 진행중", "", "")
             };
             games[1] = new Game
             {
@@ -42,7 +42,7 @@ namespace OzReview.GM_012
                 Age = AgeRating.Teen,
                 Price = 33700,
                 Score = 9.2,
-                Notes = "얼리억세스 진행중, 12월 2일 부 타르 트렉 업데이트 됨"
+                Notes = ("얼리억세스 진행중", "12월 2일 부 타르 트렉 업데이트 됨", "")
             };
             games[2] = new Game
             {
@@ -50,7 +50,7 @@ namespace OzReview.GM_012
                 Age = AgeRating.Adult,
                 Price = 32000,
                 Score = 8.7,
-                Notes = ""
+                Notes = ("", "", "")
             };
             games[3] = new Game
             {
@@ -58,7 +58,7 @@ namespace OzReview.GM_012
                 Age = AgeRating.Adult,
                 Price = 80000,
                 Score = 8.3,
-                Notes = ""
+                Notes = ("", "", "")
             };
             games[4] = new Game
             {
@@ -66,7 +66,7 @@ namespace OzReview.GM_012
                 Age = AgeRating.All,
                 Price = 41200,
                 Score = 7.1,
-                Notes = "12월 18일까지 20% 세일"
+                Notes = ("12월 18일까지 20% 세일", "", "")
             };
 
 
@@ -138,7 +138,21 @@ namespace OzReview.GM_012
 
                     if (filter == 1 && game.Score < 9.0) continue;
                     if (filter == 2 && game.Age != AgeRating.Adult) continue;
-                    if (filter == 3 && game.Notes == "") continue;
+                    string notes = game.Notes.First;
+
+                    if (game.Notes.Second != "")
+                    {
+                        if (notes != "") notes += ", ";
+                        notes += game.Notes.Second;
+                    }
+
+                    if (game.Notes.Third != "")
+                    {
+                        if (notes != "") notes += ", ";
+                        notes += game.Notes.Third;
+                    }
+
+                    if (filter == 3 && notes == "") continue;
 
 
 
@@ -149,10 +163,10 @@ namespace OzReview.GM_012
                     Console.WriteLine("가격 : " + game.Price.ToString("N0") + "원");
                     Console.WriteLine("평점 : " + game.Score.ToString("0.0"));
 
-                    if (game.Notes == "")
+                    if (notes == "")
                         Console.WriteLine("특이사항 : 없음");
                     else
-                        Console.WriteLine("특이사항 : " + game.Notes);
+                        Console.WriteLine("특이사항 : " + notes);
                 }
 
 
