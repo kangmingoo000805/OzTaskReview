@@ -19,7 +19,7 @@ namespace OzReview.GM_012
         public AgeRating Age;
         public int Price;
         public double Score;
-        public (string First, string Second, string Third) Notes;
+        public (bool Dlc, bool BadOptimization, bool ManyBugs) Notes;
     }
 
     internal struct GM_012_01
@@ -34,7 +34,7 @@ namespace OzReview.GM_012
                 Age = AgeRating.Teen,
                 Price = 29880,
                 Score = 8.5,
-                Notes = ("스팀에서 12월18일까지 40%세일 진행중", "", "")
+                Notes = (true, false, false)
             };
             games[1] = new Game
             {
@@ -42,7 +42,7 @@ namespace OzReview.GM_012
                 Age = AgeRating.Teen,
                 Price = 33700,
                 Score = 9.2,
-                Notes = ("얼리억세스 진행중", "12월 2일 부 타르 트렉 업데이트 됨", "")
+                Notes = (false, true, true)
             };
             games[2] = new Game
             {
@@ -50,7 +50,7 @@ namespace OzReview.GM_012
                 Age = AgeRating.Adult,
                 Price = 32000,
                 Score = 8.7,
-                Notes = ("", "", "")
+                Notes = (false, false, false)
             };
             games[3] = new Game
             {
@@ -58,7 +58,7 @@ namespace OzReview.GM_012
                 Age = AgeRating.Adult,
                 Price = 80000,
                 Score = 8.3,
-                Notes = ("", "", "")
+                Notes = (false, false, false)
             };
             games[4] = new Game
             {
@@ -66,7 +66,7 @@ namespace OzReview.GM_012
                 Age = AgeRating.All,
                 Price = 41200,
                 Score = 7.1,
-                Notes = ("12월 18일까지 20% 세일", "", "")
+                Notes = (false, false, true)
             };
 
 
@@ -82,7 +82,7 @@ namespace OzReview.GM_012
 
                 if (input == null) return;
 
-                
+
                 int filter = 0;
 
                 switch (input)
@@ -138,18 +138,23 @@ namespace OzReview.GM_012
 
                     if (filter == 1 && game.Score < 9.0) continue;
                     if (filter == 2 && game.Age != AgeRating.Adult) continue;
-                    string notes = game.Notes.First;
+                    string notes = "";
 
-                    if (game.Notes.Second != "")
+                    if (game.Notes.Dlc)
                     {
-                        if (notes != "") notes += ", ";
-                        notes += game.Notes.Second;
+                        notes = "DLC 곧 나온다.";
                     }
 
-                    if (game.Notes.Third != "")
+                    if (game.Notes.BadOptimization)
                     {
-                        if (notes != "") notes += ", ";
-                        notes += game.Notes.Third;
+                        if (notes != "") notes += " / ";
+                        notes += "최적화 좋지 않다.";
+                    }
+
+                    if (game.Notes.ManyBugs)
+                    {
+                        if (notes != "") notes += " / ";
+                        notes += "버그 매우 많음";
                     }
 
                     if (filter == 3 && notes == "") continue;
