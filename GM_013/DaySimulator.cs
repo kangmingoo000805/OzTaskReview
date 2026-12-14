@@ -96,7 +96,7 @@ public class DaySimulator : MonoBehaviour
                     if (isFirstAttack && bossHP <= 0)
                     {
                         bossHP = 1;
-                        Debug.Log("보스가 GM-013문제의 가호를 받아 즉사위기에서 한번 버텨냅니다!");
+                        Debug.Log("보스가 GM-013Task의 가호를 받아 즉사 위기에서 한번 버텨냅니다!");
                     }
 
                     isFirstAttack = false;
