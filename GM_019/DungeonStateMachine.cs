@@ -121,7 +121,7 @@ public class DungeonStateMachine : MonoBehaviour
 
 
 
-    
+
     void Handle(Command command)
     {
         if (command == Command.Back)
@@ -164,6 +164,44 @@ public class DungeonStateMachine : MonoBehaviour
                 {
                     hasQuest = true;
                     Debug.Log("퀘스트를 수락했습니다.");
+                    return;
+                }
+
+                if (command == Command.CancelQuest)
+                {
+                    hasQuest = false;
+                    Debug.Log("퀘스트를 취소했습니다.");
+                    return;
+                }
+                break;
+
+
+
+
+            case GameState.Rest:
+                if (command == Command.Sleep)
+                {
+                    Sleep();
+                    return;
+                }
+                break;
+
+
+
+
+            case GameState.Dungeon:
+                if (command == Command.Enter)
+                {
+                    if (currentWaveIndex >= dungeonWaves.Length)
+                    {
+                        Debug.Log("모든 웨이브를 클리어했습니다.");
+                        return;
+                    }
+
+                    enemyHp = dungeonWaves[currentWaveIndex];
+                    state = GameState.Battle;
+                    Debug.Log((currentWaveIndex + 1) + "웨이브 시작 / 적 HP " + enemyHp);
+                    return;
                 }
                 break;
 
